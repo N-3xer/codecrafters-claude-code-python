@@ -36,25 +36,7 @@ def main():
                         'required':['file_path']
                     
 
-                  }},
-                {
-                'choices':[
-                    {
-                    'index':0,
-                    'message':{
-                      'role':'Assistant',
-                      'content':'null',
-                      'tool_calls':[{
-                          'id':'call_abc123',
-                          'type':'function',
-                          'function':{
-                              'name':'Read',
-                              'argument':'{\file_path\:\"path/to/file.txt\" '
-                        } 
-                    }]
-                    }
-
-                }]}]
+                  }}]
     )
 
     if not chat.choices or len(chat.choices) == 0:
