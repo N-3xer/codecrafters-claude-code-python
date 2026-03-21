@@ -12,6 +12,7 @@ def main():
     p = argparse.ArgumentParser('JSON')
     p.add_argument("-p", required=True)
     args = p.parse_args('Read','string')
+    args = p.parse_args()
 
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set")
