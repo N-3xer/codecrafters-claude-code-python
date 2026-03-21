@@ -32,11 +32,11 @@ def main():
                                 'type':'string',
                                 'description':'The path to the file to read'
                               }
-                            },
+                            }},
                         'required':['file_path']
-                    }
+                    
 
-                  }]
+                  }}]
     )
 
     if not chat.choices or len(chat.choices) == 0:
