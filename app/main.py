@@ -28,15 +28,15 @@ def main():
                       'parameters':{
                           'type':'object',
                           'properties':{
-                              'file path':{
-                              'type':'string',
-                              'description':'The path to the file to read'
+                              'file_path':{
+                                'type':'string',
+                                'description':'The path to the file to read'
                               }
-                          },
-                          'required':'file_path'
-                      }
+                            },
+                        'required':['file_path']
+                    }
 
-                  }}]
+                  }]
     )
 
     if not chat.choices or len(chat.choices) == 0:
