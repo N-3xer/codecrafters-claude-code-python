@@ -36,7 +36,25 @@ def main():
                         'required':['file_path']
                     
 
-                  }}]
+                  }},
+                {
+                'choices':[
+                    {
+                    'index':0,
+                    'message':{
+                      'role':'Assistant',
+                      'content':'null',
+                      'tool_calls':[{
+                          'id':'call_abc123',
+                          'type':'function',
+                          'function':{
+                              'name':'Read',
+                              'argument':'{\file_path\:\"/home/israelallen/Downloads/2502.03407v1.pdf" '
+                        } 
+                    }]
+                    }
+
+                }]}]
     )
 
     if not chat.choices or len(chat.choices) == 0:
