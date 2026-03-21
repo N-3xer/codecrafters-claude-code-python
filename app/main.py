@@ -23,14 +23,14 @@ def main():
         messages=[{"role": "user", "content": args.p}],
         tools = [{'type':'function',
                   'function':{
-                      'name':'read_files',
-                      'description':'Read and return the file contents',
+                      'name':'Read',
+                      'description':'Read and return the contents of the file',
                       'parameters':{
                           'type':'object',
                           'properties':{
                               'file path':{
                               'type':'string',
-                              'description':'The path to the file read'
+                              'description':'The path to the file to read'
                               }
                           },
                           'required':'file_path'
