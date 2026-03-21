@@ -49,7 +49,7 @@ def main():
                           'type':'function',
                           'function':{
                               'name':'Read',
-                              'argument':'{\file_path\:\"/home/israelallen/Downloads/2502.03407v1.pdf" '
+                              'argument':'{\file_path\:\"path/to/file.txt\" '
                         } 
                     }]
                     }
