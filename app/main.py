@@ -9,9 +9,9 @@ BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v
 
 
 def main():
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser('JSON')
     p.add_argument("-p", required=True)
-    args = p.parse_args('Read','JSON','string')
+    args = p.parse_args('Read','string')
 
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set")
