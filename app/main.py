@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import json
 
 from openai import OpenAI
 
@@ -9,9 +10,8 @@ BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v
 
 
 def main():
-    p = argparse.ArgumentParser('JSON')
+    p = argparse.ArgumentParser()
     p.add_argument("-p", required=True)
-    args = p.parse_args('Read','string')
     args = p.parse_args()
 
     if not API_KEY:
@@ -42,6 +42,23 @@ def main():
 
     if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
+    
+    
+    if message.toolcalls:
+        tool_call = message.toolcalls[0]
+        function_name = tool_call.function.name
+        arguments = json.loads(tool_call.function.arguments)
+
+        if function_name == 'Read':
+            file_path == arguments['file_path']
+            with open(file_path, "r") as f:
+                print(f.read())
+
+
+    else:
+        print(message.content)
+    
+    
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
