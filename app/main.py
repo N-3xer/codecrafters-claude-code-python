@@ -43,14 +43,16 @@ def main():
     if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
     
+    message = chat.choices[0].message
     
+
     if message.toolcalls:
         tool_call = message.toolcalls[0]
         function_name = tool_call.function.name
         arguments = json.loads(tool_call.function.arguments)
 
         if function_name == 'Read':
-            file_path == arguments['file_path']
+            file_path = arguments['file_path']
             with open(file_path, "r") as f:
                 print(f.read())
 
