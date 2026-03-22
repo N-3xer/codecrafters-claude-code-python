@@ -101,11 +101,7 @@ def main():
                with open(file_path, "r") as f:
                    result: str = f.read()
 
-               messages.append({
-                 'role':'tool',
-                 'tool_call_id':tool_call.id,
-                 'content':result
-                })
+               
                
             elif function_name =='Write':
                file_path  =arguments.get('file_path')
@@ -116,13 +112,7 @@ def main():
 
 
 
-               messages.append({
-                'role':'tool',
-                'tool_call_id':tool_call.id,
-                'content':result
-
-               })
-
+             
             elif function_name == "Bash":
                 command = arguments.get('command')
     
