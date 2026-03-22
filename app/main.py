@@ -134,7 +134,16 @@ def main():
 
                 output = (result.stdout or '') + (result.stderr or '')
 
-               
+            else:
+                  return f'Unknown tool : {function_name}'
+            
+            messages.append({
+                'role':'tool',
+                'tool_call_id':tool_call.id,
+                'content':output
+
+               })
+            
                
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
