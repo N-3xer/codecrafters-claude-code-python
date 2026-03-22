@@ -63,12 +63,9 @@ def main():
               'content':function_name
             })
 
-       
-     
-    
 
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
-      print("Logs from your program will appear here!", file=sys.stderr)
+    # You can use print statements as follows for debugging, they'll be visible when running tests.  
+    print("Logs from your program will appear here!", file=sys.stderr)
 
 
   
