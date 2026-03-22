@@ -51,29 +51,19 @@ def main():
         raise RuntimeError("no choices in response")
         return(assistant_message.content)
     
+      if assistant_message.tool_calls:
+         for  tool_call in assistant_message.tool_calls:
+            tool_call = assistant_message.tool_calls[0]
+            function_name = tool_call.function.name
+            json.loads(tool_call.function.arguments)
 
-      for  tool_call in assistant_message.tool_calls:
-        if assistant_message.tool_calls:
-           tool_call = assistant_message.tool_calls[0]
-           function_name = tool_call.function.name
-           json.loads(tool_call.function.arguments)
+            messages.append({
+              'role':'tool',
+              'tool_call_id':tool_call.id,
+              'content':function_name
+            })
 
-        messages.append({
-           'role':'tool',
-           'tool_call_id':tool_call.id,
-           'content':function_name
-        })
-
-        ''' 
-
-           if function_name == 'Read':
-               file_path = arguments['file_path']
-               with open(file_path, "r") as f:
-                   print(f.read())
-
-
-            else:
-            print(assistant_message.content)'''
+       
      
     
 
@@ -81,6 +71,27 @@ def main():
       print("Logs from your program will appear here!", file=sys.stderr)
 
 
+  
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+'''     if function_name == 'Read':
+               file_path = arguments['file_path']
+               with open(file_path, "r") as f:
+                   print(f.read())
+
+
+            else:
+            print(assistant_message.content)'''
 
 '''if assistant_message.tool_calls:
            tool_call = assistant_message.tool_calls[0]
@@ -92,8 +103,3 @@ def main():
            json.loads(tool_call.function.arguments)
 
          )     '''
-  
-
-
-if __name__ == "__main__":
-    main()
