@@ -32,6 +32,7 @@ def main():
                        'name':'Read',
                        'description':'Read and return the contents of the file',
                        'parameters':{
+                           'required':['file_path']
                            'type':'object',
                            'properties':{
                                'file_path':{
@@ -39,10 +40,30 @@ def main():
                                  'description':'The path to the file to read'
                                }
                              }},
-                        'required':['file_path']
+                        
                     
 
-                  }}]
+                  }},
+                  {'type':'function',
+                   'function':{
+                      'name':'Write',
+                      "Description":'Write code on this file type shit',
+                      'parameters':{
+                         'type':'object',
+                         'required':['file_path','content'],
+                         'properties' :{
+                            'file_path':{
+                               'type':'string',
+                               'description':'the path to the file to write to'
+                            },
+                            'content':{
+                               'type':'string',
+                               'description':'the content to write to the file'
+                            }
+                         }
+                         
+                      }
+                   }}]
        )
 
       assistant_message = chat.choices[0].message
@@ -69,6 +90,24 @@ def main():
                  'tool_call_id':tool_call.id,
                  'content':file_read
                 })
+               
+            if function_name =='Write':
+               file_path  =arguments.get('file_path')
+               content = arguments.get('content')
+               with open(file_path,'r')as f:
+                  if os.file_path.exist:
+                     file_write = f.write(content)
+
+                  else:
+                     with open(file_path,'w')as file:
+                        file_write =file.write(content)
+
+               messages.append({
+                'role':'tool',
+                'tool_call_id':tool_call.id,
+                'content':file_write
+
+               })
 
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
