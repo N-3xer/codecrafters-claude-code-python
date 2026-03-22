@@ -49,24 +49,22 @@ def main():
 
       if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
+        return(assistant_message.content)
     
 
       for  tool_call in assistant_message.tool_calls:
-        results = self.execute_tools(
-           tool_call.function.name,
+        if assistant_message.tool_calls:
+           tool_call = assistant_message.tool_calls[0]
+           function_name = tool_call.function.name
            json.loads(tool_call.function.arguments)
 
-         )     
         messages.append({
            'role':'tool',
            'tool_call_id':tool_call.id,
-           'content':results
+           'content':function_name
         })
 
-        ''' if assistant_message.tool_calls:
-           tool_call = assistant_message.tool_calls[0]
-           function_name = tool_call.function.name
-           arguments = json.loads(tool_call.function.arguments)
+        ''' 
 
            if function_name == 'Read':
                file_path = arguments['file_path']
@@ -84,7 +82,16 @@ def main():
 
 
 
+'''if assistant_message.tool_calls:
+           tool_call = assistant_message.tool_calls[0]
+           function_name = tool_call.function.name
+           arguments = json.loads(tool_call.function.arguments)'''
 
+'''results = self.execute_tools(
+           tool_call.function.name,
+           json.loads(tool_call.function.arguments)
+
+         )     '''
   
 
 
