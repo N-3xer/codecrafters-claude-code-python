@@ -141,9 +141,10 @@ def main():
                       if output
                       else f"Command failed with exit code {result.returncode}"
                    )
+                print(f"Running command: {command}", file=sys.stderr)
+                print(f"Working directory: {os.getcwd()}", file=sys.stderr)
                 return output
-            print(f"Running command: {command}", file=sys.stderr)
-            print(f"Working directory: {os.getcwd()}", file=sys.stderr)
+            
             return f'Unknown tool : {function_name}'
                
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
