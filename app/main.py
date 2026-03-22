@@ -121,13 +121,13 @@ def main():
 
                })
 
-            
-            def Bash(command:str)->str:
-               result = subprocess.run(command.split(),capture_output=True,text=True)
-               if result.stderr:
-                  return result.stderr
-               else:
-                  return result.stdout
+            elif function_name == "Bash":
+               def Bash(command:str)->str:
+                   result = subprocess.run(command.split(),capture_output=True,text=True)
+                   if result.stderr:
+                      return result.stderr
+                   else:
+                      return result.stdout
 
             
                
