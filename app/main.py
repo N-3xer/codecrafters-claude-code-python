@@ -122,20 +122,26 @@ def main():
                })
 
             elif function_name == "Bash":
-                command = arguments['command']
+                command = arguments.get('command')
     
                 result = subprocess.run(
                 command.split(),
                 shell=True,
                 capture_output=True,
-                text=True
+                text=True,
+                #cwd = bash_cwd
                 )
 
-                if result.stderr:
-                   return result.stderr
-                
-                return result.stdout
-    
+                output = (result.stdout or '') + (result.stderr or '')
+                if result.returncode != 0:
+                   suffix = f'n\[exit code{result.returncode}]'
+                   return(
+                      (output + suffix).strip()
+
+                      if output
+                      else f"Command failed with exit code {result.returncode}"
+                   )
+                return output
                
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
