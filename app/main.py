@@ -46,7 +46,7 @@ def main():
     message = chat.choices[0].message
     
 
-    if message.toolcalls:
+    if message.tool_calls:
         tool_call = message.toolcalls[0]
         function_name = tool_call.function.name
         arguments = json.loads(tool_call.function.arguments)
