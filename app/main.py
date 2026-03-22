@@ -125,19 +125,18 @@ def main():
                 command = arguments['command']
     
                 result = subprocess.run(
-                command,
+                command.split(),
                 shell=True,
                 capture_output=True,
                 text=True
                 )
-    
-                if result.returncode != 0:
-                    return f"Error (exit code {result.returncode}):\n{result.stderr.strip()}"
-                    
-                else:    
-                    return result.stdout.strip() if result.stdout else ""
-                    
 
+                if result.stderr:
+                   return result.stderr
+                
+                return result.stdout
+    
+               
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
 
