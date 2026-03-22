@@ -135,13 +135,7 @@ def main():
                 output = (result.stdout or '') + (result.stderr or '')
 
                 if result.returncode != 0:
-                   suffix = f'\n[exit code{result.returncode}]'
-                   return(
-                      (output + suffix).strip()
-
-                      if output
-                      else f"Command failed with exit code {result.returncode}"
-                   )
+                   return f"{output}\n[exit code {result.returncode}]".strip() or f"Command failed with exit code {result.returncode}"
                 print(f"Running command: {command}", file=sys.stderr)
                 print(f"Working directory: {os.getcwd()}", file=sys.stderr)
                 return output
