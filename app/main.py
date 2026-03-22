@@ -99,12 +99,12 @@ def main():
             if function_name == 'Read':
                file_path = arguments.get('file_path') or arguments.get('parameter')
                with open(file_path, "r") as f:
-                   file_read = f.read()
+                   result = f.read()
 
                messages.append({
                  'role':'tool',
                  'tool_call_id':tool_call.id,
-                 'content':file_read
+                 'content':result
                 })
                
             elif function_name =='Write':
@@ -112,12 +112,14 @@ def main():
                content = arguments.get('content')
                with open(file_path,'w')as f:
                     f.write(content)
+                    result = F'Wrote to {file_path}'
+
 
 
                messages.append({
                 'role':'tool',
                 'tool_call_id':tool_call.id,
-                'content':F'Wrote to {file_path}'
+                'content':result
 
                })
 
