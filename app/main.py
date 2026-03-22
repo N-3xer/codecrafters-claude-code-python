@@ -128,6 +128,13 @@ def main():
                       return result.stderr
                    else:
                       return result.stdout
+                   
+
+               messages.append({
+                   'role':'tool',
+                   'tool_call_id':tool_call.id,
+                   'content':Bash()
+                })
                         
                 
 
