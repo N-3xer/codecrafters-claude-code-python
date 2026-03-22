@@ -19,54 +19,73 @@ def main():
 
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
-    chat = client.chat.completions.create(
-        model="anthropic/claude-haiku-4.5",
-        messages=[{"role": "user", "content": args.p}],
-        tools = [{'type':'function',
-                  'function':{
-                      'name':'Read',
-                      'description':'Read and return the contents of the file',
-                      'parameters':{
-                          'type':'object',
-                          'properties':{
-                              'file_path':{
-                                'type':'string',
-                                'description':'The path to the file to read'
-                              }
-                            }},
+    messages = [{"role": "user", "content": args.p},
+                  {'role':'user','content':'Summarize the README for me'}]
+
+    while True:
+      chat = client.chat.completions.create(
+         model="anthropic/claude-haiku-4.5",
+         messages= messages,
+         tools = [{'type':'function',
+                   'function':{
+                       'name':'Read',
+                       'description':'Read and return the contents of the file',
+                      ' parameters':{
+                           'type':'object',
+                           'properties':{
+                               'file_path':{
+                                 'type':'string',
+                                 'description':'The path to the file to read'
+                               }
+                             }},
                         'required':['file_path']
                     
 
                   }}]
-    )
+       )
 
-    if not chat.choices or len(chat.choices) == 0:
+      assistant_message = chat.choices[0].message
+      messages.append(assistant_message)
+
+      if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
     
-    message = chat.choices[0].message
-    
 
-    if message.tool_calls:
-        tool_call = message.tool_calls[0]
-        function_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
+      for  tool_call in assistant_message.tool_calls:
+        results = self.execute_tools(
+           tool_call.function.name,
+           json.loads(tool_call.function.arguments)
 
-        if function_name == 'Read':
-            file_path = arguments['file_path']
-            with open(file_path, "r") as f:
-                print(f.read())
+         )     
+        messages.append({
+           'role':'tool',
+           'tool_call_id':tool_call.id,
+           'content':results
+        })
+
+        ''' if assistant_message.tool_calls:
+           tool_call = assistant_message.tool_calls[0]
+           function_name = tool_call.function.name
+           arguments = json.loads(tool_call.function.arguments)
+
+           if function_name == 'Read':
+               file_path = arguments['file_path']
+               with open(file_path, "r") as f:
+                   print(f.read())
 
 
-    else:
-        print(message.content)
-    
+            else:
+            print(assistant_message.content)'''
+     
     
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.
-    #print("Logs from your program will appear here!", file=sys.stderr)
+      print("Logs from your program will appear here!", file=sys.stderr)
 
-    #TODO: Uncomment the following line to pass the first stage
-    p#rint(chat.choices[0].message.content)
+
+
+
+  
 
 
 if __name__ == "__main__":
