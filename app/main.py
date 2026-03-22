@@ -99,7 +99,7 @@ def main():
             if function_name == 'Read':
                file_path = arguments.get('file_path') or arguments.get('parameter')
                with open(file_path, "r") as f:
-                   result = f.read()
+                   result: str = f.read()
 
                messages.append({
                  'role':'tool',
@@ -137,7 +137,7 @@ def main():
                 result = (proc.stdout or '') + (proc.stderr or '')
 
             else:
-                  return f'Unknown tool : {function_name}'
+                  result = f'Unknown tool : {function_name}'
             
             messages.append({
                 'role':'tool',
