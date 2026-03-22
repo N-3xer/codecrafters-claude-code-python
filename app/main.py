@@ -19,8 +19,7 @@ def main():
 
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
-    messages = [{"role": "user", "content": args.p},
-                  {'role':'user','content':'Summarize the README for me'}]
+    messages = [{"role": "user", "content": args.p}]
 
     while True:
       chat = client.chat.completions.create(
@@ -30,7 +29,7 @@ def main():
                    'function':{
                        'name':'Read',
                        'description':'Read and return the contents of the file',
-                      ' parameters':{
+                       'parameters':{
                            'type':'object',
                            'properties':{
                                'file_path':{
@@ -48,20 +47,26 @@ def main():
       messages.append(assistant_message)
 
       if not chat.choices or len(chat.choices) == 0:
-        raise RuntimeError("no choices in response")
-        return(assistant_message.content)
+        print(assistant_message.content)
+        break
+      
     
       if assistant_message.tool_calls:
          for  tool_call in assistant_message.tool_calls:
             tool_call = assistant_message.tool_calls[0]
             function_name = tool_call.function.name
-            json.loads(tool_call.function.arguments)
+            arguments =json.loads(tool_call.function.arguments)
 
-            messages.append({
-              'role':'tool',
-              'tool_call_id':tool_call.id,
-              'content':function_name
-            })
+            if function_name == 'Read':
+               file_path = arguments.get('file_path') or arguments.get('parameter')
+               with open(file_path, "r") as f:
+                   print(f.read())
+
+               messages.append({
+                 'role':'tool',
+                 'tool_call_id':tool_call.id,
+                 'content':function_name
+                })
 
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
@@ -81,22 +86,3 @@ if __name__ == "__main__":
 
 
 
-'''     if function_name == 'Read':
-               file_path = arguments['file_path']
-               with open(file_path, "r") as f:
-                   print(f.read())
-
-
-            else:
-            print(assistant_message.content)'''
-
-'''if assistant_message.tool_calls:
-           tool_call = assistant_message.tool_calls[0]
-           function_name = tool_call.function.name
-           arguments = json.loads(tool_call.function.arguments)'''
-
-'''results = self.execute_tools(
-           tool_call.function.name,
-           json.loads(tool_call.function.arguments)
-
-         )     '''
