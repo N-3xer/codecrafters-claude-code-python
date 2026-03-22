@@ -123,18 +123,25 @@ def main():
 
             elif function_name == "Bash":
                command = arguments['command']
-               result = subprocess.run(
-                  command,
-                  shell=True,
-                  capture_output=True,
-                  text=True, 
-                  #cwd=os.getcwd()
-                   )
+               try:
+                 result = subprocess.run(
+                    command,
+                    shell=True,
+                    capture_output=True,
+                    text=True, 
+                    #cwd=os.getcwd()
+                    )
                
-               if result.stdout:
-                  print(result.stdout.strip())
-               else:
-                  print('Command executed succesfully')
+                 if result.stdout:
+                    print(result.stdout.strip())
+                 else:
+                    print('Command executed succesfully')
+                 
+
+               except subprocess.CalledProcessError as e:
+                    return f"Error executing command: {e}"
+               except Exception as e:
+                   return f"Unexpected error: {e}"
                     
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
