@@ -92,7 +92,7 @@ def main():
     
       if assistant_message.tool_calls:
          for  tool_call in assistant_message.tool_calls:
-            tool_call = assistant_message.tool_calls[0]
+            #tool_call = assistant_message.tool_calls[0]
             function_name = tool_call.function.name
             arguments =json.loads(tool_call.function.arguments)
 
@@ -133,6 +133,7 @@ def main():
                 )
 
                 output = (result.stdout or '') + (result.stderr or '')
+
                 if result.returncode != 0:
                    suffix = f'\n[exit code{result.returncode}]'
                    return(
@@ -145,7 +146,15 @@ def main():
                 print(f"Working directory: {os.getcwd()}", file=sys.stderr)
                 return output
             
-            return f'Unknown tool : {function_name}'
+            else :
+                  return f'Unknown tool : {function_name}'
+            
+            messages.append({
+                'role': 'tool',
+                'tool_call_id': tool_call.id,
+                'content': result
+            })
+            
                
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
