@@ -122,25 +122,16 @@ def main():
                })
 
             elif function_name == "Bash":
-               def Bash(command:str)->str:
-                   result = subprocess.run(command.split(),capture_output=True,text=True)
-                   if result.stderr:
-                      return result.stderr
-                   else:
-                      return result.stdout
+               command = arguments['command']
+               result = subprocess.run(command,shell=True,capture_output=True,text=True)
+               output = result.stdout
+               if result.stderr:
+                    output += "\nSTDERR:\n" + result.stderr     # include stderr if anything printed there
+                    return output or "(no output)"
+
+               else:
+                 return f"Unknown tool: {function_name}"
                    
-
-               messages.append({
-                   'role':'tool',
-                   'tool_call_id':tool_call.id,
-                   'content':Bash()
-                })
-                        
-                
-
-            
-               
-
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
