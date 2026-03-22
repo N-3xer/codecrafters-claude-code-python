@@ -123,9 +123,9 @@ def main():
 
             elif function_name == "Bash":
                command = arguments['command']
-               result = subprocess.run(command,shell=True,capture_output=True,text=True)
+               result = subprocess.run(command,shell=True,capture_output=True,text=True, cwd=os.getcwd() )
                output = result.stdout
-               
+
                if result.returncode != 0:
                     output = f"Error (exit code {result.returncode}):\n{result.stderr}"
 
