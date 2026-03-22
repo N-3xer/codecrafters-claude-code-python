@@ -3,7 +3,6 @@ import os
 import sys
 import subprocess
 import json
-from app.tools.utils import tool
 
 from openai import OpenAI
 
@@ -122,7 +121,7 @@ def main():
 
                })
 
-            @tool
+            
             def Bash(command:str)->str:
                result = subprocess.run(command.split(),capture_output=True,text=True)
                if result.stderr:
