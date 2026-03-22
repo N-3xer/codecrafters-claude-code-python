@@ -135,26 +135,12 @@ def main():
                 output = (result.stdout or '') + (result.stderr or '')
 
                 if result.returncode != 0:
-                   suffix = f'\n[exit code{result.returncode}]'
-                   return(
-                      (output + suffix).strip()
-
-                      if output
-                      else f"Command failed with exit code {result.returncode}"
-                   )
-                print(f"Running command: {command}", file=sys.stderr)
-                print(f"Working directory: {os.getcwd()}", file=sys.stderr)
-                return output
+                       result = output or f"Command failed with exit code {proc.returncode}"
+                else:
+                    result = output
             
             else :
                   return f'Unknown tool : {function_name}'
-            
-            messages.append({
-                'role': 'tool',
-                'tool_call_id': tool_call.id,
-                'content': result
-            })
-            
                
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
