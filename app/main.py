@@ -91,21 +91,17 @@ def main():
                  'content':file_read
                 })
                
-            if function_name =='Write':
+            elif function_name =='Write':
                file_path  =arguments.get('file_path')
                content = arguments.get('content')
-               with open(file_path,'r')as f:
-                  if os.file_path.exist:
-                     file_write = f.write(content)
+               with open(file_path,'w')as f:
+                    f.write(content)
 
-                  else:
-                     with open(file_path,'w')as file:
-                        file_write =file.write(content)
 
                messages.append({
                 'role':'tool',
                 'tool_call_id':tool_call.id,
-                'content':file_write
+                'content':F'Wrote to {file_path}'
 
                })
 
