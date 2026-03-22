@@ -124,7 +124,7 @@ def main():
             elif function_name == "Bash":
                 command = arguments.get('command')
     
-                result = subprocess.run(
+                proc = subprocess.run(
                 command,
                 shell=True,
                 capture_output=True,
@@ -132,7 +132,7 @@ def main():
                 cwd=os.getcwd()
                 )
 
-                output = (result.stdout or '') + (result.stderr or '')
+                result = (proc.stdout or '') + (proc.stderr or '')
 
             else:
                   return f'Unknown tool : {function_name}'
@@ -140,7 +140,7 @@ def main():
             messages.append({
                 'role':'tool',
                 'tool_call_id':tool_call.id,
-                'content':output
+                'content':result
 
                })
             
