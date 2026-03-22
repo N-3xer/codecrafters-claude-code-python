@@ -123,19 +123,19 @@ def main():
 
             elif function_name == "Bash":
                command = arguments['command']
-               result = subprocess.run(command,shell=True,capture_output=True,text=True, cwd=os.getcwd() )
-               output = result.stdout
-
-               if result.returncode != 0:
-                    output = f"Error (exit code {result.returncode}):\n{result.stderr}"
-
-               elif result.stderr:
-                    output += "\nSTDERR:\n" + result.stderr     # include stderr if anything printed there
-                    return output or "(no output)"
-
+               result = subprocess.run(
+                  command,
+                  shell=True,
+                  capture_output=True,
+                  text=True, 
+                  #cwd=os.getcwd()
+                   )
+               
+               if result.stdout:
+                  print(result.stdout.strip())
                else:
-                 return f"Unknown tool: {function_name}"
-                   
+                  print('Command executed succesfully')
+                    
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
     print("Logs from your program will appear here!", file=sys.stderr)
