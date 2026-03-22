@@ -129,7 +129,7 @@ def main():
                 shell=True,
                 capture_output=True,
                 text=True,
-                #cwd = bash_cwd
+                cwd=os.getcwd()
                 )
 
                 output = (result.stdout or '') + (result.stderr or '')
