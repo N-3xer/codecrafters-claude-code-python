@@ -48,7 +48,7 @@ def main():
       assistant_message = chat.choices[0].message
       messages.append(assistant_message)
 
-      if not chat.choices or len(chat.choices) == 0:
+      if not assistant_message.tool_calls:
         print(assistant_message.content)
         break
       
@@ -62,12 +62,12 @@ def main():
             if function_name == 'Read':
                file_path = arguments.get('file_path') or arguments.get('parameter')
                with open(file_path, "r") as f:
-                   print(f.read())
+                   file_read = f.read()
 
                messages.append({
                  'role':'tool',
                  'tool_call_id':tool_call.id,
-                 'content':function_name
+                 'content':file_read
                 })
 
 
