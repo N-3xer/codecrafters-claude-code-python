@@ -134,7 +134,7 @@ def main():
 
                 output = (result.stdout or '') + (result.stderr or '')
                 if result.returncode != 0:
-                   suffix = f'n\[exit code{result.returncode}]'
+                   suffix = f'\n[exit code{result.returncode}]'
                    return(
                       (output + suffix).strip()
 
