@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import subprocess
 import json
 
 from openai import OpenAI
@@ -63,7 +64,22 @@ def main():
                          }
                          
                       }
-                   }}]
+                   }},
+                   {'type':'function',
+                    'function':{
+                       'name':'Bash',
+                       'description':'Execute a shell command',
+                       'parameters':{
+                          'type':'object',
+                          'required':['command'],
+                          'properties':{
+                             'command':{
+                                'type':'string',
+                                'description':'The shell command you should run'
+                             }
+                          }
+                       }
+                    }}]
        )
 
       assistant_message = chat.choices[0].message
@@ -104,6 +120,17 @@ def main():
                 'content':F'Wrote to {file_path}'
 
                })
+
+            @tool
+            def Bash(command:str)->str:
+               result = subprocess.run(command.split(),capture_output=True,text=True)
+               if result.stderr:
+                  return result.stderr
+               else:
+                  return result.stdout
+
+            
+               
 
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.  
