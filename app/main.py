@@ -3,6 +3,7 @@ import os
 import sys
 import subprocess
 import json
+from app.tools.utils import tool
 
 from openai import OpenAI
 
