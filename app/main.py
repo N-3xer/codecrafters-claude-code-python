@@ -125,7 +125,7 @@ def main():
                 command = arguments.get('command')
     
                 result = subprocess.run(
-                command.split(),
+                command,
                 shell=True,
                 capture_output=True,
                 text=True,
