@@ -125,7 +125,11 @@ def main():
                command = arguments['command']
                result = subprocess.run(command,shell=True,capture_output=True,text=True)
                output = result.stdout
-               if result.stderr:
+               
+               if result.returncode != 0:
+                    output = f"Error (exit code {result.returncode}):\n{result.stderr}"
+
+               elif result.stderr:
                     output += "\nSTDERR:\n" + result.stderr     # include stderr if anything printed there
                     return output or "(no output)"
 
